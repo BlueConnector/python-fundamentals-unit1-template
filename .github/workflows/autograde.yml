@@ -1,0 +1,37 @@
+name: Autograde Exercises
+
+# Runs every time the student pushes to their copy of this repo,
+# including commits made from inside a Codespace.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}   # lets a student manually re-run it from the Actions tab
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out student's repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run exercise tests
+        run: pytest tests/ -v --junitxml=results.xml
+
+      # This makes pass/fail counts show up directly on the commit /
+      # in the Actions summary, so the student doesn't have to dig through logs.
+      - name: Publish test summary
+        if: always()
+        uses: test-summary/action@v2
+        with:
+          paths: results.xml
