@@ -8,7 +8,7 @@ After you click "Use this template" and create your own copy of this repo:
 
 2. Go to **Settings → Collaborators and teams → Add people.**
 
-3. Search for and add: **`pyfundamentals-grader`** *(replace with your actual bot username)*
+3. Search for and add: **`blueconnectorbot`**
 
 4. When choosing a permission level, select **Read**. The grading bot only
    needs to see your test results — it never needs to change your code.
