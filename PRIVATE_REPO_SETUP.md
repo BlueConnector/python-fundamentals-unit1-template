@@ -1,10 +1,13 @@
 # Making your repo private + adding the grading bot
 
-After you click "Use this template" and create your own copy of this repo:
+1. Click **"Use this template" → "Create a new repository."** On that same
+   page, before you click the final **Create repository** button, choose
+   **Private** in the visibility selector. This way your repo is never
+   public, even briefly.
 
-1. If you didn't already set it to **Private** during creation, go to your
-   new repo's **Settings → General → Danger Zone → Change visibility** and
-   set it to Private.
+   (If you already created it without doing this, go to your repo's
+   **Settings → General → Danger Zone → Change visibility** and set it to
+   Private now.)
 
 2. Go to **Settings → Collaborators and teams → Add people.**
 
